@@ -1,0 +1,15 @@
+{
+  "name": "emdash-hater",
+  "owner": {
+    "name": "calvinsnax",
+    "url": "https://github.com/calvinsnax"
+  },
+  "description": "Single plugin marketplace for emdash-hater",
+  "plugins": [
+    {
+      "name": "emdash-hater",
+      "source": "./",
+      "description": "Stops dash characters from reaching anything Claude writes."
+    }
+  ]
+}

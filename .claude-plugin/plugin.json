@@ -1,0 +1,11 @@
+{
+  "name": "emdash-hater",
+  "description": "Stops dash characters from reaching anything Claude writes. Hooks replace them before a file is written and before text hits your screen, then tell Claude which replacements were ambiguous so it can fix what the rule misread.",
+  "version": "0.1.0",
+  "author": {
+    "name": "calvinsnax"
+  },
+  "homepage": "https://github.com/calvinsnax/emdash-hater",
+  "license": "MIT",
+  "keywords": ["writing", "style", "hooks", "em-dash", "punctuation", "ai-tell"]
+}

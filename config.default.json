@@ -1,0 +1,20 @@
+{
+  "_note": "Plugin defaults. Do not edit here. Copy any key you want to change into ~/.claude/emdash-hater/config.json, which is merged on top of this file.",
+  "_chars": "Named dashes: em (U+2014), bar (U+2015), en (U+2013). null means the locale default. English typography treats an en dash in a numeric range as correct, so en is not a target there.",
+  "locale": "auto",
+  "chars": null,
+  "layers": {
+    "pretool": true,
+    "display": true,
+    "stop": true,
+    "session_start": true,
+    "bash": false
+  },
+  "max_report": 8,
+  "allow_path_substrings": [
+    "/.claude/skills/",
+    "/emdash-hater/",
+    "/node_modules/",
+    "/.git/"
+  ]
+}
