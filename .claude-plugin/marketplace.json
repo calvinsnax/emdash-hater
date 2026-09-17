@@ -9,7 +9,7 @@
     {
       "name": "emdash-hater",
       "source": "./",
-      "description": "Stops dash characters from reaching anything Claude writes."
+      "description": "Stops em dashes from reaching anything Claude writes. Hooks, not instructions."
     }
   ]
 }
