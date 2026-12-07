@@ -1,7 +1,7 @@
 {
   "name": "emdash-hater",
   "description": "Stops em dashes from reaching anything Claude writes. Hooks, not instructions.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "calvinsnax"
   },
@@ -14,5 +14,18 @@
     "em-dash",
     "punctuation",
     "ai-tell"
-  ]
+  ],
+  "userConfig": {
+    "locale": {
+      "type": "string",
+      "title": "Locale",
+      "description": "Language for replacement rules and reports. auto follows LANG.",
+      "options": [
+        "auto",
+        "ko",
+        "en"
+      ],
+      "default": "auto"
+    }
+  }
 }

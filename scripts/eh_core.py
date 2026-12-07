@@ -210,11 +210,12 @@ def resolve_locale(setting):
         return env
     if setting and setting != "auto":
         return setting if setting in LOCALES else "en"
-    # Claude Code's own language setting is the best signal available
-    lang = str(_read_json(os.path.join(
-        os.path.expanduser("~"), ".claude", "settings.json")).get("language", ""))
-    if "한국어" in lang or lang.lower().startswith("ko"):
-        return "ko"
+    # The locale option from plugin.json userConfig. Claude Code's own
+    # settings.json is deliberately not read: it can hold API keys, and a
+    # plugin must not open a file that may contain credentials.
+    opt = os.environ.get("CLAUDE_PLUGIN_OPTION_LOCALE", "").strip().lower()
+    if opt in LOCALES:
+        return opt
     env_lang = os.environ.get("LC_ALL") or os.environ.get("LANG") or ""
     if env_lang.lower().startswith("ko"):
         return "ko"

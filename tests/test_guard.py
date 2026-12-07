@@ -9,6 +9,7 @@ across the whole repository.
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -249,6 +250,19 @@ r, _ = run("pretool.py", {"tool_name": "Write", "cwd": "/tmp",
            locale="ko")
 ac = r["hookSpecificOutput"].get("additionalContext", "") if r else ""
 check("korean report is korean", "치환" in ac, ac[:120])
+
+print("== locale option ==")
+home = tempfile.mkdtemp()
+r, _ = run("pretool.py", {"tool_name": "Write", "cwd": "/tmp",
+                          "tool_input": {"file_path": "/tmp/eh/d.md", "content": "a%sb" % EM}},
+           env={"HOME": home, "LANG": "en_US.UTF-8", "LC_ALL": "",
+                "CLAUDE_PLUGIN_OPTION_LOCALE": "ko"}, locale="")
+ac = r["hookSpecificOutput"].get("additionalContext", "") if r else ""
+check("userConfig locale option wins over LANG", "치환" in ac, ac[:120])
+src = "".join(open(os.path.join(SCRIPTS, f), encoding="utf-8").read()
+              for f in os.listdir(SCRIPTS) if f.endswith(".py"))
+check("scripts never open Claude Code settings.json",
+      not re.search(r"[\"']settings\.json[\"']", src))
 
 print("")
 if FAILS:

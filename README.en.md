@@ -22,18 +22,18 @@ That script clears the first pass. For the cases a mechanical replacement cannot
 
 The second pass exists because the job an em dash is doing changes with the context. Look at these:
 
-| What the dash was doing | Before | After |
+| What the dash was doing | Before | Final result |
 | :--- | :--- | :--- |
-| Introducing what follows | One problem &mdash; the cost. | One problem: the cost. |
+| Introducing what follows | One problem &mdash; the cost. | One problem, the cost. |
 | Insertion | The plan &mdash; revised twice &mdash; works. | The plan (revised twice) works. |
-| Pairing two items | the speed&mdash;accuracy tradeoff | the speed/accuracy tradeoff |
+| Pairing two items | the speed&mdash;accuracy tradeoff | the speed/accuracy tradeoff (fixed by the model in the second pass) |
 | Numeric range | 2020&mdash;2024 | 2020-2024 |
 
 Sometimes the dash turns into parentheses, sometimes a slash, sometimes a hyphen. A blanket swap to a spaced hyphen or a colon does not cover it.
 
 So the first pass scores every replacement for confidence, and anything less than certain is reported to the model along with the rule that fired, so the model resolves the dash itself.
 
-You might ask why not skip straight to the second pass. Because then the model has to stop, judge and revise every time. A script replacing text declaratively costs no tokens; the second pass does. Add that step to every single thing the model writes and you have a token bill and a bottleneck. Injecting the rule at session start comes from the same thinking: catch as much as possible at the front so this plugin does not eat your tokens.
+You might ask why not skip straight to the second pass. Because then the model has to stop, judge and revise every time. A script replacing text by rule costs no tokens; the second pass does. Add that step to every single thing the model writes and you have a token bill and a bottleneck. Injecting the rule at session start comes from the same thinking: catch as much as possible at the front so this plugin does not eat your tokens.
 
 ## The four layers
 
@@ -51,6 +51,12 @@ An optional fifth layer denies write shaped `Bash` commands that would record a 
 ```
 /plugin marketplace add calvinsnax/emdash-hater
 /plugin install emdash-hater
+```
+
+On Claude Code 2.1.275 or later, one line does it.
+
+```
+/plugin install emdash-hater --marketplace calvinsnax/emdash-hater
 ```
 
 Requires `python3` on `PATH`. Tested on macOS and Linux. Windows is not supported yet, since the hooks shell out to `python3`.
@@ -91,7 +97,13 @@ Skill reference directories under `~/.claude/skills/` are exempt by default, sin
 
 ## Locale
 
-Replacement is locale aware, resolved from `EMDASH_HATER_LOCALE`, then your config, then Claude Code's own `language` setting, then `LANG`.
+Replacement is locale aware, resolved from `EMDASH_HATER_LOCALE`, then your config, then the plugin's `locale` option, then `LANG`.
+
+Claude Code's own `language` setting is not used. If your system language is English but you want Korean, set the `locale` option to `ko`, either in the `/plugin` screen or from a terminal:
+
+```
+echo '{"locale":"ko"}' | claude plugin configure emdash-hater --values-stdin
+```
 
 | | English | Korean |
 | :--- | :--- | :--- |
@@ -101,7 +113,7 @@ Replacement is locale aware, resolved from `EMDASH_HATER_LOCALE`, then your conf
 
 English leaves the en dash alone because an en dash in a range is correct typography rather than a machine tell. Korean has no such convention, so it is treated as one more tell.
 
-Reports are written in the resolved locale.
+The reports the hooks send to the model are written in the resolved locale too.
 
 ## Known limits
 
@@ -117,7 +129,7 @@ The saved file is fine. But copying code straight off the terminal can differ fr
 python3 tests/test_guard.py
 ```
 
-53 checks, no dependencies. One of them enforces the invariant that no file in this repository contains a literal dash character: every one is produced with `chr()`. Without that rule the plugin could not edit its own sources.
+58 checks, no dependencies. One of them enforces the invariant that no file in this repository contains a literal dash character: every one is produced with `chr()`. Without that rule the plugin could not edit its own sources.
 
 Which is why the em dash at the top of this document is not a real character either. It is a `&mdash;` entity: visible on screen, absent from the file.
 
